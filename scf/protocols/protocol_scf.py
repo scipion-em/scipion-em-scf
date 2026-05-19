@@ -42,6 +42,59 @@ class ScfProtAnalysis(ProtAnalysis3D):
     Calculate SCF parameter and make plots.
     The SCF is how much the SSNR has likely been attenuated due to projections not being distributed uniformly.
     """
+    """
+        Performs Sampling Compensation Factor (SCF) analysis to evaluate
+        how non-uniform particle orientations affect cryo-EM reconstruction
+        quality and directional resolution.
+
+        AI Generated:
+
+        SCF Analysis (ScfProtAnalysis) — User Manual
+            Overview
+
+            The SCF Analysis protocol evaluates the angular distribution
+            of particles used in cryo-EM reconstructions in order to
+            estimate how preferred orientations impact the effective
+            signal-to-noise ratio and reconstruction isotropy.
+
+            The protocol extracts Euler angles from particle transformation
+            matrices and uses them to compute the Sampling Compensation
+            Factor (SCF), a metric that measures the quality and uniformity
+            of Fourier space sampling.
+
+            Inputs and Workflow
+
+            The protocol requires a set of particles containing orientation
+            information, together with a target resolution for the analysis.
+            Users may optionally define symmetry, tilt angle simulation,
+            and the number of particles to include in the computation.
+
+            During execution, the protocol generates an angle file from
+            the particle orientations and runs the external SCF analysis
+            program to calculate directional sampling statistics.
+
+            Outputs and Interpretation
+
+            The protocol produces textual summaries and graphical outputs
+            describing the angular coverage and sampling quality of the
+            dataset. Low SCF values may indicate strong preferred
+            orientations and anisotropic reconstructions.
+
+            Practical Recommendations
+
+            SCF analysis is particularly useful when evaluating datasets
+            with suspected orientation bias or directional resolution
+            problems. Tilted acquisitions, optimized sample preparation,
+            and improved angular coverage can help increase reconstruction
+            isotropy and structural reliability.
+
+            Final Perspective
+
+            The protocol provides a quantitative way to assess how angular
+            sampling affects cryo-EM reconstruction quality, helping users
+            interpret reconstruction anisotropy and improve experimental
+            acquisition strategies.
+        """
 
     _label = 'SCF Analysis'
 
